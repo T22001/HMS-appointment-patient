@@ -6,6 +6,7 @@ const patientRoutes = require('./src/routes/patientRoutes');
 const receptionistRoutes = require('./src/routes/receptionistRoutes');
 const doctorRoutes = require('./src/routes/doctorRoutes');
 const hospitalRoutes = require('./src/routes/hospitalRoutes');
+const appointmentRoutes = require("./src/routes/appointmentRoutes"); 
 dotenv.config(); 
 
 // Initialize the app
@@ -24,7 +25,7 @@ app.get("/", (req, res) => {
   res.send("Welcome to the Hospital Management System API");
 });
 
-
+app.use("/api/appointments", appointmentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/patients", patientRoutes);
 app.use("/receptionists", receptionistRoutes);
